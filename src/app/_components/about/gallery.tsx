@@ -13,7 +13,7 @@ export function Gallery() {
   if (ABOUT.gallery.length === 0 && !SHOW_PLACEHOLDERS) return null;
 
   return (
-    <PageSection id="gallery" title="A look inside" tone="warm">
+    <PageSection id="gallery" title="A look inside" tone="ivory" decor="dots">
       {ABOUT.gallery.length === 0 ? (
         <DevPlaceholder label="Four to six real photos of the hospital — reception, rooms, theatre, nursery (ABOUT.gallery). This whole section is hidden in production until then." />
       ) : (

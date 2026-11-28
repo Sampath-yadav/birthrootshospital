@@ -5,7 +5,7 @@ import { FERTILITY } from "~/config/fertility";
 /** Treatments the hospital confirms it offers. No links, no prices, no claims. */
 export function Treatments() {
   return (
-    <PageSection id="treatments" title="Treatments we offer" tone="white">
+    <PageSection id="treatments" title="Treatments we offer" tone="transparent">
       <ul className="flex flex-wrap gap-5">
         {FERTILITY.treatments.map((treatment, i) => (
           <Reveal

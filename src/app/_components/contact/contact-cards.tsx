@@ -71,7 +71,7 @@ export function ContactCards() {
   }
 
   return (
-    <PageSection id="ways" title="Ways to reach us" tone="white">
+    <PageSection id="ways" title="Ways to reach us" tone="ivory" decor="dots">
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card, i) => {
           const Icon = card.icon;
@@ -81,10 +81,10 @@ export function ContactCards() {
               as="li"
               delay={i * 90}
               className={cn(
-                "rounded-[26px] border p-6",
+                "rounded-[26px] border-[1.5px] p-6 transition-all duration-200",
                 card.urgent
                   ? "bg-brand-deep border-transparent text-white"
-                  : "border-line bg-white",
+                  : "border-line bg-white hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[0_10px_28px_-18px_rgba(214,51,108,0.45)]",
               )}
             >
               <span

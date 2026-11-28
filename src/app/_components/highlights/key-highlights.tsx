@@ -94,7 +94,14 @@ export function KeyHighlights({
       aria-labelledby="glance-title"
       className="site-container py-8 sm:py-12"
     >
-      <div className="border-brand-soft border-y py-6 sm:py-8">
+      <div className="relative border-[#F9D5E3]/80 border-y py-6 sm:py-8">
+        {/* Subtle plus marks */}
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" className="pointer-events-none absolute top-4 right-4 hidden size-3.5 lg:block">
+          <path d="M8 2v12M2 8h12" stroke="#F9B8D1" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
+        </svg>
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" className="pointer-events-none absolute bottom-4 left-4 hidden size-3.5 lg:block">
+          <path d="M8 2v12M2 8h12" stroke="#F9B8D1" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
+        </svg>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2
             id="glance-title"

@@ -20,7 +20,7 @@ const ICONS: Record<string, LucideIcon> = {
 /** How we care: four values, no cards — just hairline dividers on wide screens. */
 export function CareValues() {
   return (
-    <PageSection id="values" title="How we care" tone="warm">
+    <PageSection id="values" title="How we care" tone="sage" decor="floral">
       <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
         {ABOUT.values.map((value, i) => {
           const Icon = ICONS[value.icon] ?? ShieldCheck;

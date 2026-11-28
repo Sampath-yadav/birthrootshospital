@@ -45,6 +45,10 @@ export const BRAND = {
   social: {
     instagram: "https://www.instagram.com/birthrootshospitals",
     threads: "https://www.threads.com/@birthrootshospitals",
+    // TODO(confirm): add official Facebook, YouTube & LinkedIn URLs once available.
+    facebook: "https://www.facebook.com/birthrootshospitals",
+    youtube: "https://www.youtube.com/@birthrootshospitals",
+    linkedin: "https://www.linkedin.com/company/birthrootshospitals",
   },
   // Single branch only.
   branch: { name: "Mancherial", slug: "mancherial" },

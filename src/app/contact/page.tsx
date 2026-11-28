@@ -69,8 +69,8 @@ export default function ContactPage() {
         intro="Call us, visit us or send an enquiry. We're in Mancherial."
         // The building itself, so people know what to look for when they arrive.
         photo={{
-          src: "/hospital/front-portrait.webp",
-          alt: "The front of Birth Roots Hospital, Mancherial",
+          src: "/hospital/Biarthroothospital.webp",
+          alt: "The Birth Roots Hospital building, Mancherial",
         }}
         actions={
           <>
@@ -99,7 +99,7 @@ export default function ContactPage() {
         subtitle="Share your name and number and we'll call you back. Please don't include medical details here."
         tone="white"
       >
-        <Reveal className="border-line mx-auto max-w-[640px] rounded-[32px] border bg-white p-6 sm:p-[clamp(24px,4vw,44px)]">
+        <Reveal className="border-border-strong mx-auto max-w-[640px] rounded-[32px] border-[1.5px] bg-white p-6 shadow-[0_12px_40px_-28px_rgba(214,51,108,0.35)] sm:p-[clamp(24px,4vw,44px)]">
           <EnquiryForm showPreferences showHeading={false} />
         </Reveal>
       </PageSection>

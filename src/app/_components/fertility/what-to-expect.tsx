@@ -19,7 +19,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function WhatToExpect() {
   return (
-    <PageSection id="expect" title="What you can expect" tone="tint">
+    <PageSection id="expect" title="What you can expect" tone="transparent">
       <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {FERTILITY.expect.map((item, i) => {
           const Icon = ICONS[item.icon] ?? HeartHandshake;

@@ -18,8 +18,8 @@ export function VisitUs() {
     `https://www.google.com/maps?q=${encodeURIComponent(BRAND.mapsQuery)}&output=embed`;
 
   return (
-    <PageSection id="visit" title="Visit us" tone="tint">
-      <Reveal className="border-line grid overflow-hidden rounded-[32px] border bg-white lg:grid-cols-2">
+    <PageSection id="visit" title="Visit us" tone="lavender" decor="curve-left">
+      <Reveal className="border-border-strong grid overflow-hidden rounded-[32px] border-[1.5px] bg-white shadow-[0_12px_40px_-28px_rgba(214,51,108,0.35)] lg:grid-cols-2">
         <div className="bg-brand-tint-1 p-6 sm:p-8">
           <iframe
             src={mapSrc}

@@ -43,7 +43,7 @@ export function MissionVision() {
   if (!ABOUT.mission && !ABOUT.vision && !SHOW_PLACEHOLDERS) return null;
 
   return (
-    <PageSection id="guides" title="What guides us" tone="tint">
+    <PageSection id="guides" title="What guides us" tone="lavender" decor="hearts">
       <div className="grid gap-5 md:grid-cols-2">
         <Card
           label="Our mission"

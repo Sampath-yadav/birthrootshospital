@@ -13,34 +13,39 @@ export type Post = {
   cover?: string;
   /** Illustration used in the placeholder cover. */
   illustration: string;
+  /** Small SVG icon for the category badge. */
+  categoryIcon?: string;
 };
 
 export const POSTS: Post[] = [
   {
     slug: "ivf-myths-and-facts",
-    cover: "/blog/ivf-myths-and-facts.webp",
+    cover: "/blog/b20fd41b-b8d8-46af-b10b-f97ec42e2544.png",
     title: "IVF myths and facts, explained simply",
     summary: "Clear answers to the questions couples ask most.",
     category: "Fertility",
     readMinutes: 4,
     illustration: "/stages/fertility.webp",
+    categoryIcon: "/icons/fertility.svg",
   },
   {
     slug: "what-to-expect-fetal-medicine-scan",
-    cover: "/blog/what-to-expect-fetal-medicine-scan.webp",
+    cover: "/blog/indian-prenatal-ultrasound-realistic.webp",
     title: "What to expect at your fetal medicine scan",
     summary: "How the scan works and how to prepare for it.",
     category: "Fetal Medicine",
     readMinutes: 3,
     illustration: "/stages/first-scan.webp",
+    categoryIcon: "/icons/scan.svg",
   },
   {
     slug: "newborn-jaundice-what-parents-should-know",
-    cover: "/blog/newborn-jaundice-what-parents-should-know.webp",
+    cover: "/blog/indian-newborn-temperature-check.webp",
     title: "Newborn jaundice: what parents should know",
     summary: "Signs to watch for and when to call your doctor.",
-    category: "Newborn care",
+    category: "Newborn Care",
     readMinutes: 4,
     illustration: "/stages/newborn.webp",
+    categoryIcon: "/icons/baby.svg",
   },
 ];

@@ -53,6 +53,31 @@ export const HERO_SLIDES = {
 export const HERO_SCENE_COUNT = 4;
 
 /**
+ * Per-scene pastel background themes. The wash gradient is laid translucently
+ * over the scene photo, so the hero atmosphere evolves with each slide while the
+ * logo, dark text and pink buttons keep the Birth Roots identity.
+ * TODO(confirm): palette approved by the client.
+ */
+export const HERO_THEMES = [
+  { name: "Rose Blush", main: "#FCE7F0", secondary: "#FFF5F8", accent: "#F8C9DC" },
+  { name: "Lavender Mist", main: "#F0EAFB", secondary: "#FAF7FF", accent: "#DCCDF5" },
+  { name: "Champagne Butter", main: "#FFF5D9", secondary: "#FFFCF1", accent: "#F6E4AC" },
+  { name: "Sky Serenity", main: "#E8F4FC", secondary: "#F5FAFF", accent: "#C9E4F5" },
+] as const;
+
+/**
+ * Vertical wash à la Fernandez: lighter at the top so the navbar and upper
+ * image stay airy, richer at the bottom where the booking bar meets the brand
+ * colour. The photo stays visible beneath a moderate, premium tint.
+ */
+export function heroThemeWash(t: (typeof HERO_THEMES)[number]): string {
+  return [
+    `radial-gradient(70% 60% at 50% 100%, ${t.accent}b3 0%, transparent 70%)`,
+    `linear-gradient(180deg, ${t.secondary}73 0%, ${t.main}73 45%, ${t.accent}bf 100%)`,
+  ].join(", ");
+}
+
+/**
  * Per-scene background images, cross-faded behind the stage (and behind the transparent header).
  * Drop files into /public/hero and set the paths here, e.g. "/hero/bg-1.jpg". null = plain tint.
  * TODO(confirm): images to be supplied by the client.

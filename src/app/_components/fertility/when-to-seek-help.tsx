@@ -10,7 +10,7 @@ export function WhenToSeekHelp() {
       id="when"
       title="When to see a fertility specialist"
       subtitle="Not sure? Book a consultation and we will guide you."
-      tone="white"
+      tone="transparent"
     >
       <Reveal className="bg-brand-tint-2 rounded-[28px] p-[clamp(22px,4vw,40px)]">
         <ul className="grid gap-5 sm:grid-cols-2">

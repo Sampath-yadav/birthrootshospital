@@ -13,7 +13,7 @@ export function Branches() {
   if (live.length < 2) return null;
 
   return (
-    <PageSection id="branches" title="Our branches" tone="warm">
+    <PageSection id="branches" title="Our branches" tone="blush" decor="hearts">
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {live.map((branch, i) => (
           <Reveal

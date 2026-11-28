@@ -6,6 +6,8 @@ export const SPECIALITIES = [
   { id: "fertility", label: "Fertility & IVF" },
   { id: "fetal", label: "Fetal Medicine" },
   { id: "newborn", label: "Newborn & Paediatric Care" },
+  { id: "embryology", label: "Embryology" },
+  { id: "anesthesiology", label: "Anesthesiology & Critical Care" },
 ] as const;
 
 export type SpecialityId = (typeof SPECIALITIES)[number]["id"];

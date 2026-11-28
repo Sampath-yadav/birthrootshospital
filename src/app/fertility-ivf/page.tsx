@@ -4,6 +4,8 @@ import { FinalCta } from "~/app/_components/cta/final-cta";
 import { FaqSection } from "~/app/_components/faq/faq-section";
 import { ComplianceNote } from "~/app/_components/fertility/compliance-note";
 import { JourneySteps } from "~/app/_components/fertility/journey-steps";
+import { HeartbeatArt } from "~/app/_components/fertility/heartbeat-art";
+import { MotherhoodJourney } from "~/app/_components/fertility/motherhood-journey";
 import { NeedleFreeCallout } from "~/app/_components/fertility/needle-free-callout";
 import { Treatments } from "~/app/_components/fertility/treatments";
 import { WhatToExpect } from "~/app/_components/fertility/what-to-expect";
@@ -60,7 +62,9 @@ export default function FertilityPage() {
         ]}
         title="Fertility and IVF care in Mancherial"
         intro={FERTILITY.intro}
-        art="fertility-twins"
+        customArt={<HeartbeatArt />}
+        bgClassName="bg-[linear-gradient(110deg,#FFF9F7_0%,#FCEAF1_40%,#F5E9DD_100%)]"
+        hideGlow
         chips={[
           "Led by Dr. Shruthi Goli, MBBS, DNB / MS OBG",
           "Infertility specialist",
@@ -79,11 +83,13 @@ export default function FertilityPage() {
         }
       />
 
-      <WhenToSeekHelp />
-      <JourneySteps />
-      <Treatments />
-      <NeedleFreeCallout />
-      <WhatToExpect />
+      <MotherhoodJourney>
+        <WhenToSeekHelp />
+        <JourneySteps />
+        <Treatments />
+        <NeedleFreeCallout />
+        <WhatToExpect />
+      </MotherhoodJourney>
 
       <FaqSection
         id="fertility-faq"

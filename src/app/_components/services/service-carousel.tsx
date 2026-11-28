@@ -37,9 +37,9 @@ function geometry(cw: number, COUNT: number) {
     : fits
       ? Math.min(264, fitBase)
       : Math.min(272, Math.max(150, ((cw - gap * (COUNT - 1)) / COUNT) * 1.12));
-  const activeW = base * 1.2;
-  const h = base * 1.56;
-  const activeH = activeW * 1.6;
+  const activeW = base * 1.3;
+  const h = base * 1.74;
+  const activeH = activeW * 1.58;
 
   const width = (i: number, active: number) => (i === active ? activeW : base);
   const left = (i: number, active: number) => {
@@ -126,9 +126,9 @@ export function ServiceCarousel({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="from-brand-tint-2 relative overflow-hidden bg-gradient-to-b from-0% to-white to-70% py-16 sm:py-24"
+      className="relative overflow-hidden bg-white py-16 sm:py-24"
     >
-      <div className="site-container">
+      <div className="site-container relative">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-brand-logo flex items-center justify-center gap-4 text-xs font-bold tracking-[0.3em] uppercase">
             <span aria-hidden className="bg-brand-soft h-px w-10 sm:w-16" />
@@ -193,6 +193,9 @@ export function ServiceCarousel({
               const isActive = i === view;
               const w = g.width(i, view);
               const h = isActive ? g.activeH : g.h;
+              const panelH = h * 0.235;
+              const domeH = w * 0.115;
+              const circleD = w * 0.25;
               return (
                 <motion.button
                   key={svc.id}
@@ -221,11 +224,11 @@ export function ServiceCarousel({
                   }}
                   transition={move}
                   className={cn(
-                    "absolute top-0 left-0 overflow-hidden rounded-[22px] border-2 text-left select-none",
+                    "absolute top-0 left-0 overflow-hidden rounded-[26px] border-[3px] text-left select-none",
                     "transition-[border-color,box-shadow,opacity] duration-[400ms]",
                     isActive
-                      ? "border-brand-strong shadow-[0_0_0_6px_rgba(255,179,222,0.35),0_28px_60px_-28px_rgba(214,51,108,0.55)]"
-                      : "border-transparent opacity-90 shadow-[0_18px_40px_-28px_rgba(30,26,25,0.5)] hover:opacity-100",
+                      ? "border-brand-strong shadow-[0_22px_48px_-26px_rgba(214,51,108,0.5)]"
+                      : "border-white shadow-[0_18px_44px_-26px_rgba(214,51,108,0.45)] hover:shadow-[0_22px_50px_-24px_rgba(214,51,108,0.55)]",
                   )}
                 >
                   <Image
@@ -233,33 +236,88 @@ export function ServiceCarousel({
                     alt={svc.alt}
                     fill
                     draggable={false}
-                    sizes="(max-width: 640px) 50vw, 280px"
+                    sizes="(max-width: 640px) 50vw, 340px"
                     className={cn(
                       "object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
                       isActive ? "scale-[1.06]" : "scale-100",
                     )}
                   />
+
+                  {/* Curved footer: the dome's colour matches the top of the
+                      panel gradient, so the two read as one shape. */}
                   <span
                     aria-hidden
-                    className="absolute inset-0 bg-gradient-to-t from-[#4a1030]/90 via-[#4a1030]/35 to-transparent"
+                    className={cn(
+                      "absolute inset-x-[-1px]",
+                      isActive ? "bg-[#f0729f]" : "bg-white",
+                    )}
+                    style={{
+                      height: domeH,
+                      bottom: panelH - 1,
+                      borderRadius: "50% 50% 0 0 / 100% 100% 0 0",
+                    }}
                   />
-                  <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-x-0 bottom-0 bg-gradient-to-b",
+                      isActive
+                        ? "from-[#f0729f] to-[#a81a55]"
+                        : "from-white to-[#fdeaf3]",
+                    )}
+                    style={{ height: panelH }}
+                  />
+
+                  {/* Icon badge, straddling the photo and the footer */}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute left-1/2 grid -translate-x-1/2 place-items-center rounded-full",
+                      isActive ? "bg-white/95" : "bg-[#fde3ee]",
+                    )}
+                    style={{
+                      width: circleD,
+                      height: circleD,
+                      bottom: panelH + domeH * 0.45 - circleD / 2,
+                    }}
+                  >
+                    <span
+                      className="bg-brand-deep block"
+                      style={{
+                        width: circleD * 0.7,
+                        height: circleD * 0.7,
+                        maskImage: `url(${svc.icon})`,
+                        WebkitMaskImage: `url(${svc.icon})`,
+                        maskSize: "contain",
+                        WebkitMaskSize: "contain",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskPosition: "center",
+                        WebkitMaskPosition: "center",
+                      }}
+                    />
+                  </span>
+
+                  <span
+                    className="absolute inset-x-0 bottom-0 flex flex-col items-center justify-end px-2 text-center"
+                    style={{ height: panelH, paddingBottom: panelH * 0.26 }}
+                  >
                     <span
                       className={cn(
-                        "font-display block font-extrabold text-balance text-white",
-                        isActive
-                          ? "text-[clamp(1.05rem,1.6vw,1.45rem)]"
-                          : "text-[clamp(0.95rem,1.3vw,1.2rem)]",
+                        "font-display block leading-tight font-extrabold text-balance",
+                        isActive ? "text-white" : "text-[#8c2a52]",
                       )}
+                      style={{ fontSize: Math.max(13, w * 0.082) }}
                     >
                       {svc.title}
                     </span>
                     <span
                       aria-hidden
                       className={cn(
-                        "bg-brand-strong mt-2 block h-[3px] rounded-full transition-all duration-500",
-                        isActive ? "w-14" : "w-9",
+                        "mt-2 block rounded-full",
+                        isActive ? "bg-white" : "bg-brand-strong",
                       )}
+                      style={{ width: w * 0.24, height: 3 }}
                     />
                   </span>
                 </motion.button>
