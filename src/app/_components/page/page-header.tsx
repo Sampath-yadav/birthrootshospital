@@ -3,6 +3,7 @@ import { type ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "~/app/_components/page/breadcrumbs";
 import { ILLUSTRATIONS, type IllustrationName } from "~/config/illustrations";
+import { cn } from "~/lib/utils";
 
 /**
  * Photo mask: opaque across the full right portion, fades to transparent only
@@ -26,27 +27,43 @@ export function PageHeader({
   title,
   intro,
   art,
+  customArt,
   photo,
   actions,
   chips,
+  bgClassName,
+  hideGlow,
 }: {
   breadcrumbs: Crumb[];
   title: string;
   intro: string;
   art?: IllustrationName;
+  /** A custom right-side visual (e.g. an animated SVG). Replaces the emblem. */
+  customArt?: ReactNode;
   /** A real hospital photo. Takes the place of `art` when given. */
   photo?: { src: string; alt: string };
   actions?: ReactNode;
   chips?: string[];
+  /** Overrides the default pink header background (e.g. a bespoke gradient). */
+  bgClassName?: string;
+  /** Hide the default pink top-left glow (for a cooler, bespoke palette). */
+  hideGlow?: boolean;
 }) {
-  const showArt = Boolean(art) && !photo;
+  const showArt = (Boolean(art) || Boolean(customArt)) && !photo;
   return (
-    <header className="bg-brand-tint-2 border-brand-soft relative overflow-hidden border-b pt-[calc(var(--header-h)+clamp(24px,4vw,56px))] pb-[clamp(32px,5vw,64px)]">
+    <header
+      className={cn(
+        "relative overflow-hidden border-b border-brand-soft pt-[calc(var(--header-h)+clamp(24px,4vw,56px))] pb-[clamp(32px,5vw,64px)]",
+        bgClassName ?? "bg-brand-tint-2",
+      )}
+    >
       {/* Soft glow, top-left */}
-      <span
-        aria-hidden
-        className="bg-brand-tint-1 pointer-events-none absolute -top-28 -left-24 size-[520px] rounded-full blur-3xl opacity-60"
-      />
+      {!hideGlow && (
+        <span
+          aria-hidden
+          className="bg-brand-tint-1 pointer-events-none absolute -top-28 -left-24 size-[520px] rounded-full blur-3xl opacity-60"
+        />
+      )}
 
       {/* ── Full-height photo: absolutely fills the right half of the header ── */}
       {photo && (
@@ -71,7 +88,13 @@ export function PageHeader({
       )}
 
       <div className="site-container relative">
-        <div className="section-inner flex flex-col gap-6">
+        <div
+          className={
+            showArt
+              ? "section-inner flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10"
+              : "section-inner flex flex-col gap-6"
+          }
+        >
           {/* Mobile-only photo: shown below the text on small screens */}
           {photo && (
             <div className="relative h-[220px] w-full overflow-hidden rounded-2xl sm:h-[260px] md:hidden">
@@ -86,18 +109,33 @@ export function PageHeader({
             </div>
           )}
 
-          {/* Text column — capped at ~52% so it never overlaps the photo */}
-          <div className={photo ? "md:max-w-[52%]" : "min-w-0"}>
+          {/* Text column — capped so it never overlaps the photo or art */}
+          <div
+            className={
+              photo
+                ? "md:max-w-[52%]"
+                : customArt
+                  ? "min-w-0 md:max-w-[48%]"
+                  : showArt
+                    ? "min-w-0 md:max-w-[56%]"
+                    : "min-w-0"
+            }
+          >
             {/* Below 900 px the art sits above the text instead of beside it */}
-            {showArt && art && (
-              <Image
-                src={ILLUSTRATIONS[art]}
-                alt=""
-                width={224}
-                height={224}
-                sizes="72px"
-                className="mb-4 size-[72px] object-contain md:hidden"
-              />
+            {showArt && customArt ? (
+              <div className="mb-5 w-full md:hidden">{customArt}</div>
+            ) : (
+              showArt &&
+              art && (
+                <Image
+                  src={ILLUSTRATIONS[art]}
+                  alt=""
+                  width={224}
+                  height={224}
+                  sizes="72px"
+                  className="mb-4 size-[72px] object-contain md:hidden"
+                />
+              )
             )}
 
             <Breadcrumbs items={breadcrumbs} />
@@ -128,16 +166,33 @@ export function PageHeader({
             )}
           </div>
 
-          {showArt && art && (
-            <div className="shadow-soft-pink hidden size-[200px] shrink-0 place-items-center rounded-full bg-white md:grid">
-              <Image
-                src={ILLUSTRATIONS[art]}
-                alt=""
-                width={224}
-                height={224}
-                sizes="140px"
-                className="size-[140px] object-contain"
+          {showArt && customArt && (
+            <div className="hidden w-[min(50%,600px)] shrink-0 md:block">
+              {customArt}
+            </div>
+          )}
+
+          {showArt && !customArt && art && (
+            <div className="relative hidden shrink-0 place-items-center md:grid">
+              {/* Decorative pink rings behind the emblem */}
+              <span
+                aria-hidden
+                className="border-brand-soft/60 absolute size-[clamp(260px,28vw,360px)] rounded-full border-2"
               />
+              <span
+                aria-hidden
+                className="bg-brand-tint-1 absolute size-[clamp(300px,32vw,420px)] rounded-full blur-2xl opacity-70"
+              />
+              <div className="shadow-soft-pink relative grid size-[clamp(220px,25vw,300px)] place-items-center rounded-full bg-white">
+                <Image
+                  src={ILLUSTRATIONS[art]}
+                  alt=""
+                  width={224}
+                  height={224}
+                  sizes="220px"
+                  className="size-[clamp(150px,17vw,200px)] object-contain"
+                />
+              </div>
             </div>
           )}
         </div>

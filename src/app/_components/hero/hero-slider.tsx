@@ -7,6 +7,8 @@ import { useCallback, useRef } from "react";
 import {
   HERO_BACKGROUNDS,
   HERO_MOTION as M,
+  HERO_THEMES,
+  heroThemeWash,
   type HeroAssets,
 } from "~/config/hero";
 import { HeroControls } from "./hero-controls";
@@ -108,6 +110,17 @@ export function HeroSlider({
         );
     });
 
+  // Pastel theme wash tracks the active scene, slower than the photo crossfade
+  // so the colour shift feels ambient rather than abrupt.
+  const fadeTheme = (to: number) =>
+    HERO_THEMES.forEach((_, i) => {
+      void animate(
+        `[data-theme-wash="${i}"]`,
+        { opacity: i === to ? 1 : 0 },
+        { duration: 1 },
+      );
+    });
+
   const slide = async (from: number, to: number) => {
     const enterDelay = M.duration.textExit * 0.75; // next text starts at ~75% of the exit
     await Promise.all([exitScene(from), enterScene(to, enterDelay)]);
@@ -126,6 +139,7 @@ export function HeroSlider({
   const run = useCallback(
     async (from: number, to: number) => {
       fadeBackground(to);
+      fadeTheme(to);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
         return crossfade(to);
       return slide(from, to);
@@ -175,20 +189,28 @@ export function HeroSlider({
           />
         ) : null,
       )}
+      {/* Per-scene pastel wash, cross-faded with the active slide. The photo
+          reads through a translucent theme tint the way Fernandez lays its
+          yellow over theirs; each slide carries its own atmosphere. */}
+      {HERO_THEMES.map((theme, i) => (
+        <div
+          key={theme.name}
+          aria-hidden
+          data-theme-wash={i}
+          className="absolute inset-0 -z-10"
+          style={{
+            background: heroThemeWash(theme),
+            opacity: i === 0 ? 1 : 0,
+          }}
+        />
+      ))}
       {HERO_BACKGROUNDS.some(Boolean) && (
-        <>
-          {/* Brand wash: the photo reads through a pink tint, the way Fernandez
-              lays its yellow over theirs. Heaviest top-left, lightest bottom-right. */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,color-mix(in_srgb,var(--brand-tint-1)_92%,transparent)_0%,color-mix(in_srgb,var(--brand-soft)_62%,transparent)_45%,color-mix(in_srgb,var(--brand-strong)_26%,transparent)_100%)]"
-          />
-          {/* Keeps the dark hero type legible wherever a photo is busy */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_50%_42%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.28)_55%,transparent_80%)]"
-          />
-        </>
+        /* A light, contained glow behind the centred text — just enough to keep
+           the dark type legible without milking out the whole image. */
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(48%_36%_at_50%_44%,rgba(255,255,255,0.5)_0%,transparent_72%)]"
+        />
       )}
 
       {/* Stack = text frame, then the quick-access bar just below it, centred in the hero */}

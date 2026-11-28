@@ -10,6 +10,7 @@ import { KeyHighlights } from "~/app/_components/highlights/key-highlights";
 import { ReviewsSection } from "~/app/_components/reviews/reviews-section";
 import { ServiceCarousel } from "~/app/_components/services/service-carousel";
 import { CareStages } from "~/app/_components/stages/care-stages";
+import { WhyChooseSection } from "~/app/_components/why-choose/why-choose-section";
 import { faqJsonLd, hospitalJsonLd, physiciansJsonLd } from "~/lib/json-ld";
 import { pageMeta } from "~/lib/seo";
 
@@ -38,6 +39,7 @@ export default function Home() {
       <HeroSlider assets={getHeroAssets()}>
         <BookingBar />
       </HeroSlider>
+      <WhyChooseSection />
       <CareStages />
       <ServiceCarousel />
       <KeyHighlights />

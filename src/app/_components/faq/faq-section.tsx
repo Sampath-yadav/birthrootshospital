@@ -18,6 +18,7 @@ export function FaqSection({
   showCallCard = true,
   id = "faq",
   tone = "bg-surface-warm",
+  themed = false,
 }: {
   items?: Faq[];
   heading?: string;
@@ -25,12 +26,14 @@ export function FaqSection({
   showCallCard?: boolean;
   id?: string;
   tone?: string;
+  /** Soft pink sketch background from /public/Theams. */
+  themed?: boolean;
 } = {}) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`${tone} section-y`}
+      className={`${themed ? "bg-[#FFF5F9] bg-[url('/Theams/faq-theme.webp')] bg-cover bg-center" : "bg-white"} section-y`}
     >
       <div className="site-container">
         {/* Mobile order: heading, accordion, call card. Desktop: heading and call

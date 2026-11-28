@@ -1,12 +1,16 @@
 import "~/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Nunito_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Montserrat, Sora } from "next/font/google";
 
+import { ChatWidget } from "~/app/_components/chat/chat-widget";
+import { IntroOverlay } from "~/app/_components/intro/intro-overlay";
 import { MobileBottomBar } from "~/app/_components/layout/mobile-bottom-bar";
 import { SiteFooter } from "~/app/_components/layout/site-footer";
 import { SiteHeader } from "~/app/_components/layout/site-header";
+import { SocialSidebar } from "~/app/_components/layout/social-sidebar";
 import { BRAND } from "~/config/brand";
+import { introHeadScript } from "~/lib/intro/head-script";
 import { LOCALE, metadataBase, SITE_NAME } from "~/lib/seo";
 import { TRPCReactProvider } from "~/trpc/react";
 
@@ -33,44 +37,59 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-const display = Plus_Jakarta_Sans({
+const display = Sora({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-sora",
 });
 
-const body = Nunito_Sans({
+const body = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-nunito",
+  variable: "--font-montserrat",
 });
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable}`}
+      // The intro script sets data-intro here before React hydrates.
+      suppressHydrationWarning
+    >
       <head>
+        {/* Runs before the first paint: decides whether the intro plays. */}
+        <script dangerouslySetInnerHTML={{ __html: introHeadScript }} />
         {/* Without JavaScript nothing can un-hide a reveal, so show everything. */}
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
         </noscript>
       </head>
       <body>
-        <TRPCReactProvider>
-          <a
-            href="#main"
-            className="bg-ink fixed top-2 left-2 z-[100] -translate-y-20 rounded-md px-4 py-2 text-white focus:translate-y-0"
-          >
-            Skip to content
-          </a>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-          <MobileBottomBar />
-        </TRPCReactProvider>
+        <IntroOverlay />
+        {/* Held inert while the intro is on screen, released as it fades. */}
+        <div id="intro-sibling">
+          <TRPCReactProvider>
+            <a
+              href="#main"
+              className="bg-ink fixed top-2 left-2 z-[100] -translate-y-20 rounded-md px-4 py-2 text-white focus:translate-y-0"
+            >
+              Skip to content
+            </a>
+            <SiteHeader />
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
+            <SiteFooter />
+            <MobileBottomBar />
+            <SocialSidebar />
+            <ChatWidget />
+          </TRPCReactProvider>
+        </div>
       </body>
     </html>
   );

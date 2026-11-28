@@ -1,5 +1,4 @@
 import { CalendarCheck, Phone } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal } from "~/app/_components/ui/reveal";
@@ -7,9 +6,22 @@ import { Button } from "~/components/ui/button";
 import { BRAND } from "~/config/brand";
 import { BOOK_HREF } from "~/config/navigation";
 
+/** Small dotted-grid accent, matching the motif used elsewhere on the site. */
+function DotGrid({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 44" fill="#F9B8D1" className={className} aria-hidden>
+      {[0, 1, 2, 3].map((col) =>
+        [0, 1, 2].map((row) => (
+          <circle key={`${col}-${row}`} cx={6 + col * 16} cy={6 + row * 16} r="2.4" />
+        )),
+      )}
+    </svg>
+  );
+}
+
 export function FinalCta({
-  heading = "Your family’s journey starts with one visit.",
-  subtitle = "Book a consultation with our team in Mancherial.",
+  heading = "Need a consultation, lab test or ultrasound?",
+  subtitle = "Book your appointment with our expert team.",
   primary = { label: "Book Appointment", href: BOOK_HREF },
   secondary = {
     label: `Call ${BRAND.helpline.label}`,
@@ -25,13 +37,32 @@ export function FinalCta({
     <section id="cta" aria-labelledby="cta-title" className="pb-8 sm:pb-12">
       <div className="site-container">
         <div className="section-inner">
-          <Reveal className="from-brand-tint-1 to-brand-soft flex flex-col items-center gap-8 rounded-[36px] bg-gradient-to-br p-[clamp(28px,5vw,64px)] text-center lg:flex-row lg:justify-between lg:text-left">
-            <div className="order-last lg:order-first">
-              <h2 id="cta-title" className="section-title">
-                {heading}
-              </h2>
-              <p className="section-support mt-3 lg:mx-0">{subtitle}</p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <Reveal className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FDE8F0] to-[#FCE0EB] px-5 py-5 sm:px-8 sm:py-6">
+            {/* Dotted-grid accent, top-right */}
+            <DotGrid className="pointer-events-none absolute top-4 right-5 hidden w-[56px] opacity-70 sm:block" />
+
+            <div className="relative z-10 flex flex-col items-center gap-5 lg:flex-row lg:gap-6">
+              {/* Calendar icon */}
+              <div className="bg-brand-tint-1 grid size-12 shrink-0 place-items-center rounded-2xl shadow-sm lg:size-14">
+                <CalendarCheck
+                  className="text-brand-deep size-6 lg:size-7"
+                  aria-hidden
+                />
+              </div>
+
+              {/* Text */}
+              <div className="min-w-0 flex-1 text-center lg:text-left">
+                <h2
+                  id="cta-title"
+                  className="font-display text-ink text-[clamp(1.05rem,2.2vw,1.3rem)] leading-snug font-extrabold"
+                >
+                  {heading}
+                </h2>
+                <p className="text-charcoal mt-1 text-[0.9rem]">{subtitle}</p>
+              </div>
+
+              {/* Buttons */}
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">
                   <Link href={primary.href}>
                     <CalendarCheck className="size-5" aria-hidden />
@@ -45,21 +76,6 @@ export function FinalCta({
                   </a>
                 </Button>
               </div>
-            </div>
-
-            <div className="relative order-first shrink-0 lg:order-last">
-              <span
-                aria-hidden
-                className="absolute inset-0 -m-6 rounded-full bg-white/50 blur-2xl"
-              />
-              <Image
-                src="/stages/newborn.webp"
-                alt=""
-                width={224}
-                height={224}
-                sizes="140px"
-                className="relative size-24 object-contain lg:size-[140px]"
-              />
             </div>
           </Reveal>
         </div>

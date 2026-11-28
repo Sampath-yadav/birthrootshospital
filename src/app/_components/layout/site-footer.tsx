@@ -82,9 +82,24 @@ export function SiteFooter() {
   return (
     <footer
       id="footer"
-      className="bg-brand-tint-1 border-brand-soft border-t pt-10 pb-8"
+      className="relative overflow-hidden border-t border-[#EFE6F2] pt-10 pb-8"
     >
-      <div className="site-container">
+      {/* Premium multi-tone background: light at the top so it flows naturally
+          from the section above, warming into richer lavender + champagne below. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(170deg,#F9D9E8_0%,#EDE0CE_45%,#D8D8F0_100%)]"
+      />
+      {/* Soft abstract glows for depth */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 -left-16 -z-10 size-[440px] rounded-full bg-[#CFE6DB]/70 blur-[90px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-20 bottom-0 -z-10 size-[400px] rounded-full bg-[#D4D4F2]/80 blur-[90px]"
+      />
+      <div className="site-container relative">
         <div className="section-inner">
           <h2 className="sr-only">Site footer</h2>
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">

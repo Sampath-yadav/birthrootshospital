@@ -35,6 +35,12 @@ export const appointmentInput = z.object({
   timeOfDay: z.enum(["morning", "afternoon", "evening"], {
     errorMap: () => ({ message: "Please choose a time of day." }),
   }),
+  /** The exact 20-minute slot the visitor picked, 24h "HH:MM". Optional: older
+   * callers of this API may still only send `timeOfDay`. */
+  slotTime: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Please choose a time slot.")
+    .optional(),
   name: z.string().trim().min(2, "Please enter your name.").max(60),
   phone: z
     .string()
@@ -69,6 +75,7 @@ export const appointmentRouter = createTRPCRouter({
       speciality: input.speciality,
       date: input.date,
       timeOfDay: input.timeOfDay,
+      slotTime: input.slotTime,
       name: input.name,
       phone: input.phone,
       at: new Date().toISOString(),

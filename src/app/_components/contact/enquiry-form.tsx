@@ -34,7 +34,7 @@ function validate(values: {
 }
 
 const fieldClass =
-  "border-line text-ink h-[50px] w-full rounded-[15px] border bg-white px-4 outline-none focus:border-brand-strong";
+  "border-line text-ink h-[50px] w-full rounded-[12px] border-[1.5px] bg-white px-4 outline-none transition-colors duration-200 hover:border-border-strong focus:border-brand-strong focus:ring-2 focus:ring-brand-strong/25";
 
 const TIMES = [
   { id: "morning", label: "Morning" },

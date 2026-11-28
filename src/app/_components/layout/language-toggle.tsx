@@ -9,8 +9,13 @@ const OPTIONS = [
   { code: "te", label: "తెలుగు", full: "Telugu" },
 ] as const;
 
-/** UI-only segmented control. TODO: wire to real i18n when it exists. */
-export function LanguageToggle({ className }: { className?: string }) {
+export function LanguageToggle({
+  className,
+  solid = true,
+}: {
+  className?: string;
+  solid?: boolean;
+}) {
   const [lang, setLang] = useState<(typeof OPTIONS)[number]["code"]>("en");
 
   return (
@@ -18,7 +23,10 @@ export function LanguageToggle({ className }: { className?: string }) {
       role="group"
       aria-label="Language"
       className={cn(
-        "border-brand-soft inline-flex h-10 shrink-0 items-center rounded-full border bg-white p-0.5",
+        "inline-flex h-10 shrink-0 items-center rounded-full border p-0.5",
+        solid
+          ? "border-[#F9E6EF] bg-white"
+          : "border-white/25 bg-white/10",
         className,
       )}
     >
@@ -35,8 +43,10 @@ export function LanguageToggle({ className }: { className?: string }) {
             className={cn(
               "h-7 rounded-full px-2.5 text-xs font-bold transition-colors",
               active
-                ? "bg-brand-strong text-ink"
-                : "text-charcoal hover:bg-brand-tint-1",
+                ? "bg-brand-deep text-white"
+                : solid
+                  ? "text-[#4A1535] hover:bg-[#FCE4EC]"
+                  : "text-white/80 hover:bg-white/15",
             )}
           >
             {o.label}

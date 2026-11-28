@@ -8,7 +8,7 @@ import { FERTILITY } from "~/config/fertility";
  */
 export function JourneySteps() {
   return (
-    <PageSection id="journey" title="Your journey with us" tone="warm">
+    <PageSection id="journey" title="Your journey with us" tone="transparent">
       <ol className="relative grid gap-8 lg:grid-cols-5 lg:gap-4">
         {/* Desktop connector */}
         <span

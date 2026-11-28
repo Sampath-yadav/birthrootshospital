@@ -35,7 +35,7 @@ export function FollowUs() {
   ];
 
   return (
-    <PageSection id="follow" title="Follow us" tone="white">
+    <PageSection id="follow" title="Follow us" tone="sage" decor="waves">
       <Reveal>
         <ul className="flex flex-wrap gap-4">
           {links.map((link) => (

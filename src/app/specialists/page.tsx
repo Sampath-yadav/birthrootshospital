@@ -1,4 +1,4 @@
-import { DoctorCard } from "~/app/_components/doctors/doctor-card";
+import { DoctorsExplorer } from "~/app/_components/doctors/doctors-explorer";
 import { DOCTORS } from "~/config/doctors";
 import { breadcrumbJsonLd, pageMeta } from "~/lib/seo";
 
@@ -27,14 +27,8 @@ export default function SpecialistsPage() {
           <p className="section-support mx-auto mt-3 text-center">
             Choose a specialist to see their profile or request an appointment.
           </p>
-          {/* Cards keep their width and centre themselves, however many there are */}
-          <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(230px,286px))] justify-center gap-5">
-            {DOCTORS.map((d) => (
-              <li key={d.id}>
-                <DoctorCard doctor={d} />
-              </li>
-            ))}
-          </ul>
+          {/* Same filters, grid and pagination as the homepage section */}
+          <DoctorsExplorer doctors={DOCTORS} />
         </div>
       </div>
     </div>

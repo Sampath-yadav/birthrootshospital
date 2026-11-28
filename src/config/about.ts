@@ -14,9 +14,9 @@ export const ABOUT = {
   ] as string[],
 
   /** Portrait crop of the building, faded into the About page header. */
-  heroPhoto: "/hospital/front-portrait.webp",
-  /** Landscape crop of the same photo, beside "Our story". */
-  photo: "/hospital/front.webp" as string | undefined,
+  heroPhoto: "/hospital/Biarthroothospital.webp",
+  /** The building photo, beside "Our story". */
+  photo: "/hospital/Biarthroothospital.webp" as string | undefined,
   photoAlt: "Birth Roots Hospital, Mancherial",
 
   /** TODO(user). Suggested draft to approve: "To give every woman and family safe, respectful and personal care." */
@@ -57,7 +57,7 @@ export const ABOUT = {
    */
   gallery: [
     {
-      src: "/hospital/front.webp",
+      src: "/hospital/Biarthroothospital.webp",
       alt: "The front of Birth Roots Hospital, with the entrance and reception behind the glass",
     },
     {

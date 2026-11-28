@@ -33,6 +33,7 @@ export function useHeroTimeline({ stageRef, run }: Options) {
   const [busy, setBusy] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
+  const [introActive, setIntroActive] = useState(false);
   const [inView, setInView] = useState(true);
 
   const indexRef = useRef(0);
@@ -62,6 +63,16 @@ export function useHeroTimeline({ stageRef, run }: Options) {
     onChange();
     document.addEventListener("visibilitychange", onChange);
     return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+
+  // Hold while the intro overlay is on screen; start when it hands over.
+  useEffect(() => {
+    const active = () => document.documentElement.dataset.intro === "active";
+    setIntroActive(active());
+    if (!active()) return;
+    const onDone = () => setIntroActive(false);
+    window.addEventListener("birthroots:intro-done", onDone, { once: true });
+    return () => window.removeEventListener("birthroots:intro-done", onDone);
   }, []);
 
   // Off-screen
@@ -120,7 +131,7 @@ export function useHeroTimeline({ stageRef, run }: Options) {
     [goTo],
   );
 
-  const running = !userPaused && !tabHidden && inView;
+  const running = !userPaused && !tabHidden && !introActive && inView;
 
   // Dwell timer: accumulates only while running and idle; drives --hero-progress (0..1)
   useEffect(() => {

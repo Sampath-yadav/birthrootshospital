@@ -41,7 +41,7 @@ function StoryVideo({ src, poster }: { src: string; poster?: string }) {
 /** Our story: the text, and the hospital story video beside it. */
 export function Story() {
   return (
-    <PageSection id="story" title="Our story" tone="white">
+    <PageSection id="story" title="Our story" tone="blush" decor="curve-left">
       {/* On large screens: text left, video right (wider column).
           On small screens: text then full-width video below. */}
       <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:items-center">
