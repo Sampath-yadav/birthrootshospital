@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X, Minus, Send, RotateCcw } from "lucide-react";
+import Image from "next/image";
 
 import { BRAND } from "~/config/brand";
+import { cn } from "~/lib/utils";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -79,25 +81,23 @@ function QuickIcon({ name }: { name: string }) {
 /*  Brand AI logo: heart + plus in a chat bubble                       */
 /* ------------------------------------------------------------------ */
 
+/** Birth Roots brand mark (heart + cross) on a white disc, used as the AI avatar. */
 function BirthRootsAILogo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 56 56" fill="none" className={className}>
-      <circle cx="28" cy="28" r="28" fill="url(#br-grad)" />
-      {/* Heart */}
-      <path
-        d="M28 40s-11-7.2-11-14.5c0-3.5 2.5-6.5 5.5-6.5 2 0 3.8 1.2 5.5 3.5 1.7-2.3 3.5-3.5 5.5-3.5 3 0 5.5 3 5.5 6.5C39 32.8 28 40 28 40Z"
-        fill="#fff"
+    <span
+      className={cn(
+        "relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-white",
+        className,
+      )}
+    >
+      <Image
+        src="/logo/Roots heart icon.png"
+        alt=""
+        width={160}
+        height={160}
+        className="size-[72%] object-contain"
       />
-      {/* Plus */}
-      <rect x="25.5" y="24" width="5" height="12" rx="1.2" fill="#F43F83" />
-      <rect x="22" y="27.5" width="12" height="5" rx="1.2" fill="#F43F83" />
-      <defs>
-        <linearGradient id="br-grad" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F43F83" />
-          <stop offset="1" stopColor="#E91E6B" />
-        </linearGradient>
-      </defs>
-    </svg>
+    </span>
   );
 }
 
