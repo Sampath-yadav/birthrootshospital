@@ -62,7 +62,7 @@ export function MainNav({ solid = true }: { solid?: boolean }) {
         delayDuration={120}
         skipDelayDuration={250}
         aria-label="Primary"
-        className="min-w-0"
+        className="shrink-0"
       >
         <NavigationMenuList>
           {NAV_ITEMS.map((item) => {
